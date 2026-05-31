@@ -1,0 +1,169 @@
+Algorithme SommeDistincte
+
+Variables :
+T1, T2 : tableau d'entiers
+n1, n2 : entier
+i, j : entier
+somme : entier
+trouve : booléen
+
+Début
+
+```
+Lire n1
+
+Pour i de 0 à n1 - 1 faire
+    Lire T1[i]
+FinPour
+
+Lire n2
+
+Pour i de 0 à n2 - 1 faire
+    Lire T2[i]
+FinPour
+
+somme ← 0
+
+Pour i de 0 à n1 - 1 faire
+    trouve ← Faux
+
+    Pour j de 0 à n2 - 1 faire
+        Si T1[i] = T2[j] Alors
+            trouve ← Vrai
+        FinSi
+    FinPour
+
+    Si trouve = Faux Alors
+        somme ← somme + T1[i]
+    FinSi
+FinPour
+
+Pour i de 0 à n2 - 1 faire
+    trouve ← Faux
+
+    Pour j de 0 à n1 - 1 faire
+        Si T2[i] = T1[j] Alors
+            trouve ← Vrai
+        FinSi
+    FinPour
+
+    Si trouve = Faux Alors
+        somme ← somme + T2[i]
+    FinSi
+FinPour
+
+Écrire somme
+```
+
+Fin
+
+Procédure dot_product(v1 : tableau d'entiers, v2 : tableau d'entiers, taille : entier, VAR ps : entier)
+
+Variables :
+i : entier
+
+Début
+
+```
+ps ← 0
+
+Pour i de 0 à taille - 1 faire
+    ps ← ps + v1[i] * v2[i]
+FinPour
+```
+
+FinProcédure
+
+Algorithme Orthogonalite
+
+Variables :
+v1, v2 : tableau d'entiers
+n, taille : entier
+i, j : entier
+ps : entier
+
+Début
+
+```
+Lire n
+Lire taille
+
+Pour i de 1 à n faire
+
+    Pour j de 0 à taille - 1 faire
+        Lire v1[j]
+    FinPour
+
+    Pour j de 0 à taille - 1 faire
+        Lire v2[j]
+    FinPour
+
+    dot_product(v1, v2, taille, ps)
+
+    Si ps = 0 Alors
+        Écrire "Les vecteurs sont orthogonaux"
+    Sinon
+        Écrire "Les vecteurs ne sont pas orthogonaux"
+    FinSi
+
+FinPour
+```
+
+Fin
+
+Fonction dot_product2(v1 : tableau d'entiers, v2 : tableau d'entiers, taille : entier) : entier
+
+Variables :
+i : entier
+ps : entier
+
+Début
+
+```
+ps ← 0
+
+Pour i de 0 à taille - 1 faire
+    ps ← ps + v1[i] * v2[i]
+FinPour
+
+Retourner ps
+```
+
+FinFonction
+
+Algorithme OrthogonaliteAvecFonction
+
+Variables :
+v1, v2 : tableau d'entiers
+n, taille : entier
+i, j : entier
+ps : entier
+
+Début
+
+```
+Lire n
+Lire taille
+
+Pour i de 1 à n faire
+
+    Pour j de 0 à taille - 1 faire
+        Lire v1[j]
+    FinPour
+
+    Pour j de 0 à taille - 1 faire
+        Lire v2[j]
+    FinPour
+
+    ps ← dot_product2(v1, v2, taille)
+
+    Si ps = 0 Alors
+        Écrire "Les vecteurs sont orthogonaux"
+    Sinon
+        Écrire "Les vecteurs ne sont pas orthogonaux"
+    FinSi
+
+FinPour
+```
+
+Fin
